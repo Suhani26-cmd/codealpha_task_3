@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row">
+
+<div class="col-lg-3">
+<div class="dashboard-card blue">
+<i class="fa-solid fa-folder-open"></i>
+<h3>{{ total_projects }}</h3>
+<p>Total Projects</p>
+</div>
+</div>
+
+<div class="col-lg-3">
+<div class="dashboard-card green">
+<i class="fa-solid fa-chart-line"></i>
+<h3>{{ active_projects }}</h3>
+<p>Active Projects</p>
+</div>
+</div>
+
+<div class="col-lg-3">
+<div class="dashboard-card orange">
+<i class="fa-solid fa-check"></i>
+<h3>{{ completed_tasks }}</h3>
+<p>Completed Tasks</p>
+</div>
+</div>
+
+<div class="col-lg-3">
+<div class="dashboard-card purple">
+<i class="fa-solid fa-users"></i>
+<h3>{{ team_members }}</h3>
+<p>Team Members</p>
+</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="row">
+
+<div class="col-lg-7">
+
+<div class="card shadow p-4">
+
+<h4>Recent Projects</h4>
+
+<hr>
+
+{% for project in projects %}
+
+<h6>{{ project.name }}</h6>
+
+<div class="progress mb-3">
+
+<div class="progress-bar"
+
+style="width:{{ project.progress }}%;">
+
+{{ project.progress }}%
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<div class="col-lg-5">
+
+<div class="card shadow p-4">
+
+<h4>Recent Tasks</h4>
+
+<hr>
+
+<table class="table">
+
+<tr>
+
+<th>Task</th>
+
+<th>Status</th>
+
+</tr>
+
+{% for task in tasks %}
+
+<tr>
+
+<td>{{ task.title }}</td>
+
+<td>{{ task.status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

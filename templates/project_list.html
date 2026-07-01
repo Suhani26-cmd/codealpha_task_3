@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+<h2>
+
+My Projects
+
+</h2>
+
+<a href="{% url 'create_project' %}"
+
+class="btn btn-success">
+
+<i class="fa-solid fa-plus"></i>
+
+New Project
+
+</a>
+
+</div>
+
+<div class="row">
+
+{% for project in projects %}
+
+<div class="col-md-4">
+
+<div class="project-card">
+
+<div
+class="project-header"
+style="background:{{ project.color }}">
+
+</div>
+
+<div class="p-4">
+
+<h3>
+
+<a
+href="{% url 'project_detail' project.id %}"
+class="text-dark text-decoration-none">
+
+{{ project.title }}
+
+</a>
+
+</h3>
+
+<p>
+
+{{ project.description|truncatewords:18 }}
+
+</p>
+
+<hr>
+
+<div class="d-flex justify-content-between">
+
+<span class="badge bg-primary">
+
+{{ project.status }}
+
+</span>
+
+<span>
+
+{{ project.due_date }}
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<h4>
+
+No Projects Found
+
+</h4>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

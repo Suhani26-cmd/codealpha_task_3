@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Project Management Tool</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">
+            PM Tool
+        </h2>
+
+        <ul>
+
+    <li>
+    <a href="{% url 'dashboard' %}">
+        <i class="fa-solid fa-gauge"></i>
+        Dashboard
+    </a>
+    </li>
+
+ <li>
+    <a href="{% url 'project_list' %}">
+        <i class="fa-solid fa-folder"></i>
+        Projects
+    </a>
+</li>
+
+<li>
+    <a href="{% url 'create_project' %}">
+        <i class="fa-solid fa-folder-plus"></i>
+        Create Project
+    </a>
+</li>
+
+            <li>
+                <a href="{% url 'boards' 1 %}">
+                    <i class="fa fa-table-columns"></i>
+                    Boards
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa fa-list-check"></i>
+                    Tasks
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa fa-comment"></i>
+                    Comments
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa fa-bell"></i>
+                    Notifications
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa fa-user"></i>
+                    Profile
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <!-- Navbar -->
+
+        <nav class="navbar">
+
+            <h3>Project Management Tool</h3>
+
+            <div>
+
+                <i class="fa fa-bell icon"></i>
+
+                <i class="fa fa-user-circle icon"></i>
+
+            </div>
+
+        </nav>
+
+        <div class="content">
+
+        {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} m-3">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+            {% block content %}
+
+            {% endblock %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

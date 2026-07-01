@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<div class="project-banner">
+
+<h1>{{ project.title }}</h1>
+
+<p>{{ project.description }}</p>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-lg-8">
+
+<div class="card shadow p-4">
+
+<h3>Project Information</h3>
+
+<hr>
+
+<p>
+
+<b>Owner :</b>
+
+{{ project.owner }}
+
+</p>
+
+<p>
+
+<b>Status :</b>
+
+<span class="badge bg-success">
+
+{{ project.status }}
+
+</span>
+
+</p>
+
+<p>
+
+<b>Start Date :</b>
+
+{{ project.start_date }}
+
+</p>
+
+<p>
+
+<b>Due Date :</b>
+
+{{ project.due_date }}
+
+</p>
+
+<p>
+
+<b>Project Color :</b>
+
+<span
+style="
+display:inline-block;
+width:25px;
+height:25px;
+background:{{ project.color }};
+border-radius:50%;
+">
+
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card shadow p-4">
+
+<h4>Statistics</h4>
+
+<hr>
+
+<h6>Total Tasks</h6>
+
+<h3>{{ total_tasks }}</h3>
+
+<hr>
+
+<h6>Completed</h6>
+
+<h3>{{ completed_tasks }}</h3>
+
+<hr>
+
+<h6>Pending</h6>
+
+<h3>{{ pending_tasks }}</h3>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card shadow mt-4 p-4">
+
+<h3>Progress</h3>
+
+<div class="progress">
+
+<div
+class="progress-bar bg-success"
+style="width:{{ progress }}%;">
+
+{{ progress }}%
+
+</div>
+
+</div>
+
+</div>
+
+<div class="mt-4">
+
+<a href="#"
+class="btn btn-primary">
+
+<i class="fa-solid fa-pen"></i>
+
+Edit
+
+</a>
+
+<a href="#"
+class="btn btn-danger">
+
+<i class="fa-solid fa-trash"></i>
+
+Delete
+
+</a>
+
+<a href="{% url 'boards' project.id %}" class="btn btn-success">
+    Boards
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}
